@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es" ng-app="tiendaApp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Shop - Global Store</title>
+
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body ng-controller="TiendaController as tienda">
+    <!-- HEADER  -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-store"></i> Nexus Global Shop
+        </a>
+        <!-- Al hacer clic en el carrito, se abre un modal -->
+        <div class="cart-icon" ng-click="tienda.abrirCarrito()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-total">$ {{ tienda.totalCarrito | number:2 }}</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- *** SLIDER *** -->
+    <!-- *** carousel de imagenes ***  -->
+    <div
+      id="carouselExampleIndicators"
+      class="carousel slide"
+      data-ride="carousel"
+    >
+      <ol class="carousel-indicators">
+        <li
+          data-target="#carouselExampleIndicators"
+          data-slide-to="0"
+          class="active"
+        ></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+      </ol>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            class="d-block w-100"
+            src="https://picsum.photos/id/0/1200/400"
+            alt="Tecnologia"
+          />
+          <div class="carousel-caption">
+            <h3>Bienvenido a Nexus Global Shop</h3>
+            <p>Los mejores productos al mejor precio</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            class="d-block w-100"
+            src="https://picsum.photos/id/20/1200/400"
+            alt="Ropa"
+          />
+          <div class="carousel-caption">
+            <h3>Moda y Ropa</h3>
+            <p>Las últimas tendencias para hombre y mujer</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            class="d-block w-100"
+            src="https://picsum.photos/id/175/1200/400"
+            alt="Joyeria"
+          />
+          <div class="carousel-caption">
+            <h3>Joyería y Accesorios</h3>
+            <p>Elegancia para cada ocasión</p>
+          </div>
+        </div>
+      </div>
+      <!-- *** Botones para mover el slider *** -->
+      <a
+        class="carousel-control-prev"
+        href="#carouselExampleIndicators"
+        role="button"
+        data-slide="prev"
+      >
+        <span class="carousel-control-prev-icon"></span>
+      </a>
+      <a
+        class="carousel-control-next"
+        href="#carouselExampleIndicators"
+        role="button"
+        data-slide="next"
+      >
+        <span class="carousel-control-next-icon"></span>
+      </a>
+    </div>
+    <div class="container mt-5">
+      <!-- ***  FILTROS *** -->
+      <!-- *** Dropdown *** -->
+      <!-- *** Imput en donde se escribe el producto *** -->
+
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <label><i class="fas fa-tags"></i> Categoría:</label>
+          <select
+            class="form-control"
+            ng-model="tienda.categoriaSeleccionada"
+            ng-change="tienda.filtrarPorCategoria()"
+          >
+            <option value="">-- Todas las categorías --</option>
+            <option ng-repeat="cat in tienda.categorias" value="{{cat}}">
+              {{cat}}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label><i class="fas fa-search"></i> Buscar producto:</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Ej: laptop, audifonos, monitor..."
+            ng-model="tienda.busquedaProducto"
+            ng-change="tienda.filtrarPorBusqueda()"
+          />
+        </div>
+      </div>
+
+      <!-- *** Mensaje que muestra cuando elige una categoria *** -->
+      <div
+        class="alert alert-info text-center"
+        ng-show="tienda.categoriaSeleccionada"
+      >
+        <strong>Productos de la categoría:</strong> {{
+        tienda.categoriaSeleccionada }}
+      </div>
+
+      <!-- *** TARJETAS DE PRODUCTOS *** -->
+      <!-- *** Se muestran todos los productos *** -->
+      <div class="row">
+        <div
+          class="col-md-4 mb-4"
+          ng-repeat="producto in tienda.productosFiltrados"
+        >
+          <div class="card h-100 producto-card">
+            <!-- La imagen viene de la API -->
+            <img
+              ng-src="{{producto.image}}"
+              class="card-img-top producto-img"
+              alt="{{producto.title}}"
+            />
+            <div class="card-body">
+              <h5 class="card-title">{{producto.title | limitTo: 40}}</h5>
+              <p class="precio">$ {{producto.price | number:2}}</p>
+              <button
+                class="btn btn-primary btn-block"
+                ng-click="tienda.mostrarDetalles(producto)"
+              >
+                Detalles
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- *** FOOTER *** -->
+    <footer class="footer mt-5 py-4 bg-dark text-white text-center">
+      <div class="container">
+        <p class="mb-0">
+          &copy; 2026 Nexus Global Shop - Todos los derechos reservados
+        </p>
+        <small>Tu tienda de productos en línea</small>
+      </div>
+    </footer>
+
+    <!-- *** MODAL DE DETALLES PRODUCTOS *** -->
+
+    <div class="modal fade" id="detalleModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Detalles del Producto</h5>
+            <button type="button" class="close" data-dismiss="modal">
+              &times;
+            </button>
+          </div>
+          <div class="modal-body" ng-if="tienda.productoSeleccionado">
+            <div class="text-center">
+              <img
+                ng-src="{{tienda.productoSeleccionado.image}}"
+                class="modal-img"
+              />
+            </div>
+            <h4>{{tienda.productoSeleccionado.title}}</h4>
+            <p>{{tienda.productoSeleccionado.description}}</p>
+            <h3 class="text-success">
+              $ {{tienda.productoSeleccionado.price | number:2}}
+            </h3>
+            <div class="form-group">
+              <label>Cantidad:</label>
+              <input
+                type="number"
+                class="form-control"
+                ng-model="tienda.cantidad"
+                min="1"
+                ng-min="1"
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-dismiss="modal">
+              Cancelar
+            </button>
+            <button
+              class="btn btn-success"
+              ng-click="tienda.agregarAlCarrito()"
+            >
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- *** MODAL DEL CARRITO *** -->
+    <!-- *** mostrara todos los productos elegidos por el usuario ***  -->
+    <div class="modal fade" id="carritoModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">
+              <i class="fas fa-shopping-cart"></i> Mi Carrito
+            </h5>
+            <button type="button" class="close text-white" data-dismiss="modal">
+              &times;
+            </button>
+          </div>
+          <div class="modal-body">
+            <!-- Mensaje cuando no hay nada en el carrito -->
+            <div ng-if="tienda.carrito.length === 0" class="text-center">
+              <p>El carrito está vacío</p>
+            </div>
+
+            <!-- Tabla con los productos del carrito -->
+            <div ng-if="tienda.carrito.length > 0">
+              <table class="table">
+                <thead class="bg-light">
+                  <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="item in tienda.carrito">
+                    <td>{{item.producto.title | limitTo: 30}}</td>
+                    <td>$ {{item.producto.price | number:2}}</td>
+                    <td>
+                      <input
+                        type="number"
+                        class="form-control"
+                        ng-model="item.cantidad"
+                        min="1"
+                        ng-change="tienda.actualizarCarrito()"
+                        style="width: 70px"
+                      />
+                    </td>
+                    <td>
+                      $ {{item.producto.price * item.cantidad | number:2}}
+                    </td>
+                    <td>
+                      <button
+                        class="btn btn-danger btn-sm"
+                        ng-click="tienda.eliminarDelCarrito(item.producto.id)"
+                      >
+                        X
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="table-info">
+                    <td colspan="3"><strong>Total:</strong></td>
+                    <td colspan="2">
+                      <strong>$ {{tienda.totalCarrito | number:2}}</strong>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-dismiss="modal">
+              Seguir comprando
+            </button>
+            <button class="btn btn-success" ng-click="tienda.procesarPago()">
+              Pagar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- *** MODAL DE MENSAJES *** -->
+    <!-- *** muestra al agregar, eliminar y al completar el pago *** -->
+    <div class="modal fade" id="mensajeModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+          <div
+            class="modal-header"
+            ng-class="tienda.mensajeTipo === 'success' ? 'bg-success' : 'bg-danger'"
+            style="color: white"
+          >
+            <h5 class="modal-title">
+              <i
+                ng-class="tienda.mensajeTipo === 'success' ? 'fas fa-check-circle' : 'fas fa-trash'"
+              ></i>
+              {{tienda.mensajeTitulo}}
+            </h5>
+            <button type="button" class="close text-white" data-dismiss="modal">
+              &times;
+            </button>
+          </div>
+          <div class="modal-body text-center">
+            <p>{{tienda.mensajeTexto}}</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-dismiss="modal">
+              Aceptar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- *** SCRIPTS *** -->
+    <!-- *** jquery y bootstrap *** -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

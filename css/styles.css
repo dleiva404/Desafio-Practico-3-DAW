@@ -1,0 +1,129 @@
+/**
+ *******************************************
+ * NEXUS SHOP - ESTILOS PERSONALIZADOS
+ *******************************************
+ * Estos estilos complementan a Bootstrap
+ */
+
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 15px 0;
+}
+
+/* Tamaño logo */
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* Icono del carrito */
+.cart-icon {
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 20px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Efecto cuando pasa el mouse sobre el carrito */
+.cart-icon:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+/* Slider: imagenes */
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Texto sobre las imágenes del slider */
+.carousel-caption {
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Tarjetas de productos */
+.producto-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Efecto en tarjetas */
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Tamaño imagenes de productos */
+.producto-img {
+    height: 200px;
+    object-fit: contain;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+/* Color Precio */
+.precio {
+    font-size: 1.5rem;
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Imagen modal detalles  */
+.modal-img {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* Dropdown  */
+select.form-control {
+    font-size: 16px;
+    color: #333;
+    background: white;
+}
+
+select.form-control option {
+    font-size: 16px;
+    color: #333;
+    background: white;
+    padding: 10px;
+}
+
+/* Color Footer */
+.footer {
+    margin-top: 50px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* Bordes  modales de mensajes */
+.modal-sm .modal-content {
+    border-radius: 15px;
+}
+
+/* Bordes modales del header */
+.bg-success, .bg-danger {
+    border-radius: 15px 15px 0 0;
+}
+
+/* ****************************************** */
+/*              RESPONSIVE       */
+/* ****************************************** */
+@media (max-width: 768px) {
+    /* Imágenes de productos pequeñas */
+    .producto-img {
+        height: 150px;
+    }
+    /* Slider más bajo */
+    .carousel-item img {
+        height: 250px;
+    }
+}
